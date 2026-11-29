@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.12.3](https://github.com/tftio/clanker/compare/v0.12.2...v0.12.3) - 2026-11-29
+
+### Other
+
+- *(deps)* update mise tool pins (non-major) ([#5](https://github.com/tftio/clanker/pull/5))
+
 ## [0.12.2](https://github.com/tftio/clanker/compare/v0.12.1...v0.12.2) - 2026-11-24
 
 ### Other
