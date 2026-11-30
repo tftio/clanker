@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.12.5](https://github.com/tftio/clanker/compare/v0.12.4...v0.12.5) - 2026-11-30
+
+### Other
+
+- update Cargo.lock dependencies
+
 ## [0.12.4](https://github.com/tftio/clanker/compare/v0.12.3...v0.12.4) - 2026-11-30
 
 ### Fixed
