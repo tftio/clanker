@@ -257,7 +257,7 @@ fn default_post_prompt() -> String {
 
 /// Today's date in the local time zone, formatted `YYYY-MM-DD`.
 pub(crate) fn local_date() -> String {
-    jiff::Zoned::now().date().to_string()
+    jiff::ZonedDateTime::now().date().to_string()
 }
 
 fn format_system_prefix() -> String {
