@@ -1335,7 +1335,7 @@ harness_args = [\"--model\", \"opus\"]
     fn a_configuration_without_providers_parses_with_an_empty_provider_map() {
         let config: Config = toml::from_str(COMPLETE_CONFIG).unwrap();
         assert!(config.provider.is_empty());
-        assert!(config.issues().is_empty());
+        assert_eq!(config.issues(), [] as [crate::config::ConfigIssue; 0]);
     }
 
     #[test]
@@ -1364,14 +1364,14 @@ harness_args = [\"--model\", \"opus\"]
     #[test]
     fn provider_env_and_args_default_to_empty() {
         let config = provider_config("[provider.zai.harness.claude]\n");
-        assert!(config.issues().is_empty());
+        assert_eq!(config.issues(), [] as [crate::config::ConfigIssue; 0]);
         let entry = config
             .provider
             .get("zai")
             .and_then(|provider| provider.harness.get("claude"))
             .unwrap();
         assert!(entry.env.is_empty());
-        assert!(entry.harness_args.is_empty());
+        assert_eq!(entry.harness_args, [] as [std::string::String; 0]);
     }
 
     #[test]

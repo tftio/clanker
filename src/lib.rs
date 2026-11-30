@@ -382,18 +382,15 @@ fn run_prompt_command(
     match command {
         PromptCommand::List => {
             promptlib::run_list_stdout(Some(&bundle_config), output)?;
-            Ok(0)
         }
         PromptCommand::Tree => {
             promptlib::run_tree_stdout(Some(&bundle_config), output)?;
-            Ok(0)
         }
         PromptCommand::Validate => {
             promptlib::run_validate_stdout(Some(&bundle_config), output)?;
             if !output.is_json() {
                 println!("All profiles valid");
             }
-            Ok(0)
         }
         PromptCommand::Run {
             profiles,
@@ -416,7 +413,6 @@ fn run_prompt_command(
                 Some(&bundle_config),
                 output,
             )?;
-            Ok(0)
         }
         PromptCommand::System {
             profiles,
@@ -441,9 +437,9 @@ fn run_prompt_command(
                 Some(&bundle_config),
                 output,
             )?;
-            Ok(0)
         }
     }
+    Ok(0)
 }
 
 fn run_harness(

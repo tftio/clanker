@@ -425,7 +425,7 @@ env = {}
                 .get(std::ffi::OsStr::new("GEMINI_SYSTEM_MD")),
             Some(&OsString::from(cache_path.as_os_str()))
         );
-        assert!(injection.arguments.is_empty());
+        assert_eq!(injection.arguments, [] as [std::ffi::OsString; 0]);
     }
 
     #[test]
@@ -458,7 +458,7 @@ env = {}
             Some(&serde_json::json!(cache_path))
         );
         assert!(!cache_path.exists());
-        assert!(injection.arguments.is_empty());
+        assert_eq!(injection.arguments, [] as [std::ffi::OsString; 0]);
     }
 
     #[test]
@@ -493,7 +493,7 @@ env = {}
             compose_and_inject(&[], &claude.family, claude, &config, home.path(), true).unwrap();
 
         assert!(injection.prompt.is_none());
-        assert!(injection.arguments.is_empty());
+        assert_eq!(injection.arguments, [] as [std::ffi::OsString; 0]);
         assert!(injection.cache_path.is_none());
     }
 

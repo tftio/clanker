@@ -1578,7 +1578,7 @@ env = {}
         )
         .unwrap();
 
-        assert!(skipped.is_empty());
+        assert_eq!(skipped, [] as [crate::launch::SkippedConfigDirectory; 0]);
         for (variable, relative) in [
             ("ALPHA_HOME", ".alpha/personal"),
             ("BETA_HOME", ".beta/personal"),
@@ -1601,7 +1601,7 @@ env = {}
         )
         .unwrap();
 
-        assert!(skipped.is_empty());
+        assert_eq!(skipped, [] as [crate::launch::SkippedConfigDirectory; 0]);
         assert_eq!(plan.environment.len(), 8);
     }
 
@@ -1654,7 +1654,7 @@ env = {}
             }));
         let (plan, skipped) =
             build_exec_plan(&exec_request(), &config, inputs(home.path(), home.path())).unwrap();
-        assert!(skipped.is_empty());
+        assert_eq!(skipped, [] as [crate::launch::SkippedConfigDirectory; 0]);
         assert_eq!(
             exec_value(&plan, "ALPHA_HOME").map(|entry| entry.value.clone()),
             Some(home.path().join(".alpha/personal").into_os_string())
@@ -1670,7 +1670,7 @@ env = {}
         let (plan, skipped) =
             build_exec_plan(&exec_request(), &exec_config(), exec_inputs).unwrap();
 
-        assert!(skipped.is_empty());
+        assert_eq!(skipped, [] as [crate::launch::SkippedConfigDirectory; 0]);
         assert_eq!(
             std::env::split_paths(&exec_value(&plan, "PATH").expect("PATH is present").value)
                 .next(),
@@ -2113,7 +2113,7 @@ env = {}
     #[test]
     fn an_empty_ambient_environment_removes_nothing() {
         let plan = plan_with_ambient(&config(), &[]);
-        assert!(plan.removed_environment.is_empty());
+        assert_eq!(plan.removed_environment, [] as [std::ffi::OsString; 0]);
     }
 
     #[test]
@@ -2554,7 +2554,7 @@ harness_args = ["--provider-arg"]
             inputs(home.path(), home.path()),
         )
         .unwrap();
-        assert!(skipped.is_empty());
+        assert_eq!(skipped, [] as [crate::launch::SkippedConfigDirectory; 0]);
         assert!(exec_value(&plan, "CLANKER_PROVIDER").is_none());
         assert_eq!(
             exec_value(&plan, "ALPHA_HOME").map(|entry| entry.value.clone()),

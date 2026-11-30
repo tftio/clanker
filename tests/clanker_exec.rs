@@ -190,7 +190,7 @@ fn exec_exports_every_harness_directory_for_the_resolved_context() -> TestResult
         .output()?;
 
     assert!(output.status.success(), "stderr: {}", stderr(&output));
-    assert!(stderr(&output).is_empty());
+    assert_eq!(stderr(&output), "");
     let environment = stdout(&output);
     for (variable, relative) in [
         ("ALPHA_HOME", ".config/alpha/work"),
@@ -287,7 +287,7 @@ fn empty_exec_argv_reports_the_boundary_error() -> TestResult {
     let output = sandbox.command()?.arg("exec").output()?;
 
     assert!(!output.status.success());
-    assert!(stdout(&output).is_empty());
+    assert_eq!(stdout(&output), "");
     assert!(stderr(&output).contains("`clanker exec` requires at least one argv value after `--`"));
     Ok(())
 }
@@ -313,6 +313,6 @@ fn current_reports_inactive_inside_exec() -> TestResult {
 
     assert!(output.status.success(), "stderr: {}", stderr(&output));
     assert_eq!(stdout(&output), "active=false\n");
-    assert!(stderr(&output).is_empty());
+    assert_eq!(stderr(&output), "");
     Ok(())
 }

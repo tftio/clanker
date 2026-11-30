@@ -373,7 +373,7 @@ env = {}
             zai.iter()
                 .all(|entry| entry.provider.as_ref().map(ProviderName::as_str) == Some("zai"))
         );
-        assert!(!zai.is_empty());
+        assert_ne!(zai, [] as [crate::layout::DirectoryEntry; 0]);
     }
 
     #[test]
