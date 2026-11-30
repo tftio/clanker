@@ -428,7 +428,7 @@ mod tests {
         let state = collect_doctor_state_at(&dir.join("config.toml"), &dir.join("library"));
         assert!(!state.config_file_exists);
         assert!(state.bundle_result.is_none());
-        assert!(state.library_roots.is_empty());
+        assert_eq!(state.library_roots, [] as [std::path::PathBuf; 0]);
         let checks = checks_for_state(&state);
         assert_eq!(checks.len(), 2);
         assert!(checks.iter().all(|check| !check.passed));
@@ -448,7 +448,7 @@ mod tests {
         let state = collect_doctor_state_at(&dir.join("config.toml"), &dir.join("library"));
         assert!(state.config_file_exists);
         assert!(matches!(state.bundle_result, Some(Ok(_))));
-        assert!(!state.library_roots.is_empty());
+        assert_ne!(state.library_roots, [] as [std::path::PathBuf; 0]);
         let checks = checks_for_state(&state);
         assert!(
             checks.iter().all(|check| check.passed),
@@ -490,7 +490,7 @@ mod tests {
         .unwrap();
         let state = collect_doctor_state_at(&dir.join("config.toml"), &dir.join("library"));
         assert!(matches!(state.bundle_result, Some(Ok(_))));
-        assert!(!state.library_roots.is_empty());
+        assert_ne!(state.library_roots, [] as [std::path::PathBuf; 0]);
         assert!(state.library_roots.iter().any(|root| !root.exists()));
         let checks = checks_for_state(&state);
         assert!(

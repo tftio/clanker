@@ -474,7 +474,7 @@ mod tests {
         };
         let request = parse_exec(context, provider, argv).unwrap();
         assert_eq!(request.executable, OsString::from("--version"));
-        assert!(request.args.is_empty());
+        assert_eq!(request.args, [] as [std::ffi::OsString; 0]);
     }
 
     #[test]
@@ -496,7 +496,7 @@ mod tests {
             Some("work")
         );
         assert_eq!(request.executable, OsString::from("/usr/bin/env"));
-        assert!(request.args.is_empty());
+        assert_eq!(request.args, [] as [std::ffi::OsString; 0]);
     }
 
     #[test]

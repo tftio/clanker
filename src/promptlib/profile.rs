@@ -1031,7 +1031,10 @@ mod tests {
             serde_json::from_str(std::str::from_utf8(&out).unwrap().trim()).unwrap();
         let libraries = envelope["data"]["libraries"].as_array().unwrap();
         assert_eq!(libraries.len(), 1);
-        assert!(libraries[0]["fragments"].as_array().unwrap().is_empty());
+        assert_eq!(
+            libraries[0]["fragments"].as_array().unwrap().as_slice(),
+            [] as [serde_json::Value; 0]
+        );
     }
 
     #[test]
