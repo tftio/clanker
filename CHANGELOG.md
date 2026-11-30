@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.12.4](https://github.com/tftio/clanker/compare/v0.12.3...v0.12.4) - 2026-11-30
+
+### Fixed
+
+- restore baseline CI checks ([#29](https://github.com/tftio/clanker/pull/29))
+
 ## [0.12.3](https://github.com/tftio/clanker/compare/v0.12.2...v0.12.3) - 2026-11-29
 
 ### Other
