@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.12.6](https://github.com/tftio/clanker/compare/v0.12.5...v0.12.6) - 2026-11-30
+
+### Other
+
+- *(deps)* update rust crate jiff to v1 ([#27](https://github.com/tftio/clanker/pull/27))
+
 ## [0.12.5](https://github.com/tftio/clanker/compare/v0.12.4...v0.12.5) - 2026-11-30
 
 ### Other
