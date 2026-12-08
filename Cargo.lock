@@ -581,7 +581,7 @@ dependencies = [
 
 [[package]]
 name = "tftio-clanker"
-version = "0.12.6"
+version = "0.12.7"
 dependencies = [
  "clap",
  "clap_complete",
