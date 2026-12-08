@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.7](https://github.com/tftio/clanker/compare/v0.12.6...v0.12.7) - 2026-12-08
+
+### Other
+
+- *(deps)* update rust crate serde_json to v1.0.157 [security] ([#36](https://github.com/tftio/clanker/pull/36))
+- *(deps)* update mise tool pins (non-major) ([#34](https://github.com/tftio/clanker/pull/34))
+- *(deps)* update rust crate jiff to 1.1.0 ([#35](https://github.com/tftio/clanker/pull/35))
+
 ## [0.12.6](https://github.com/tftio/clanker/compare/v0.12.5...v0.12.6) - 2026-11-30
 
 ### Other
