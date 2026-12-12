@@ -308,7 +308,7 @@ fn list_reports_each_provider_and_the_harnesses_it_covers() -> TestResult {
     let stdout = String::from_utf8_lossy(&output.stdout);
     assert!(
         stdout.contains(
-            "Providers:\n  bare (claude, codex, opencode, pi)\n  zai (claude, codex, opencode, pi)\n"
+            "Providers:\n  bare (claude, codex, droid, opencode, pi)\n  zai (claude, codex, droid, opencode, pi)\n"
         ),
         "{stdout}"
     );
@@ -319,8 +319,8 @@ fn list_reports_each_provider_and_the_harnesses_it_covers() -> TestResult {
     assert_eq!(
         value.pointer("/data/providers"),
         Some(&serde_json::json!([
-            { "name": "bare", "harnesses": ["claude", "codex", "opencode", "pi"] },
-            { "name": "zai", "harnesses": ["claude", "codex", "opencode", "pi"] }
+            { "name": "bare", "harnesses": ["claude", "codex", "droid", "opencode", "pi"] },
+            { "name": "zai", "harnesses": ["claude", "codex", "droid", "opencode", "pi"] }
         ]))
     );
     Ok(())

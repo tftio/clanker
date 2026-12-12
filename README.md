@@ -29,12 +29,15 @@ mise run setup:idea   # optional; regenerates the gitignored .idea/
 Tools come from `mise activate <shell>` in an interactive shell, and from mise
 shims for non-interactive processes such as editors and coding agents.
 
-Dependencies move on one deliberate command, and never on their own:
+Dependencies move on deliberate update commands, and never on their own:
 
 ```sh
 mise run update       # mise tools, cargo crates, prek hooks
 mise run check:locks  # read-only; fails if Cargo.lock is stale
 ```
+
+For a targeted Rust dependency repair without moving tool or hook pins, use
+`mise run update:crates -- -p <crate>` (repeat `-p` for multiple crates).
 
 ## Tasks
 
@@ -119,6 +122,57 @@ A machine-specific overlay goes in a sibling `local.toml` next to wherever
 `load_config` deep-merges it automatically when present (scalars and arrays
 are replaced, tables merge recursively) and is silently absent otherwise; no
 code change is needed to add or remove an overlay.
+
+## Droid
+
+The shipped config launches Factory Droid with a composed prompt appended through
+`--append-system-prompt-file`. It uses the `claude` prompt family without forcing
+a model or changing Droid's permissions. Install Droid separately and create
+each context's root before launching:
+
+```sh
+mkdir -p ~/.config/droid/personal ~/.config/droid/work
+clanker droid --context work
+clanker droid --context work -- exec --model gpt-6.1-sol "Describe this repository"
+```
+
+Native arguments belong after `--`. Headless runs retain Droid's own autonomy
+defaults; pass native `--auto` flags only when the task needs them. For
+context-sensitive maintenance commands that should not compose a prompt or mark
+a harness session, use `clanker exec --context work -- droid <command>`.
+
+Clanker exports both `FACTORY_HOME_OVERRIDE` and `FACTORY_SESSIONS_HOME` as
+`~/.config/droid/<context>`, leaving ordinary `HOME` unchanged. Droid appends
+`.factory` itself: its context-local settings belong at
+`~/.config/droid/<context>/.factory/settings.json`, not directly under the
+exported root. Both variables are set so an inherited sessions override cannot
+redirect the selected context's history elsewhere. Missing roots fail a harness
+launch; under `clanker exec`, a missing root warns and contributes neither
+variable. A selected provider derives separate roots, for example
+`~/.config/droid-zai/work`, with the same nested `.factory` layout.
+
+**Compatibility limit:** these two environment variables are undocumented Droid
+interfaces found in Droid 1.32.3's bundled implementation. Regression tests cover
+clanker's exported roots, arguments, prompt files, and credential grants using
+local harness stubs; they do not establish complete Droid authentication,
+daemon, or resume isolation. Verify those behaviors when upgrading Droid.
+`--settings` is not an equivalent isolation mechanism: it merges a runtime
+settings file over the normal settings hierarchy. Project `.factory` settings
+still apply.
+
+No Factory or model-provider credential is granted automatically. For
+environment-based authentication, add `FACTORY_API_KEY` (and any BYOK variables
+needed) to the selected domain's `credentials` in `local.toml`. Arrays replace
+their base values, so retain existing grants. Keep key values out of clanker
+configuration and command-line arguments. Clanker does not copy an existing
+`~/.factory` setup or migrate credentials into the new roots.
+
+Native Droid model changes do not recompose clanker's prompt. A clanker model
+alias can set a different `family`; for headless use its `harness_args` to select
+the corresponding native model. See Factory's
+[CLI reference](https://docs.factory.com/droid-cli/cli-reference.md),
+[settings](https://docs.factory.com/droid-cli/settings.md), and
+[BYOK documentation](https://docs.factory.com/model-independence/byok.md).
 
 ## Pi
 

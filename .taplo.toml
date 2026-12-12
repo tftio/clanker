@@ -1,7 +1,8 @@
 # taplo formatting policy: keep this project's 2-space indent and inline-array
 # style, and never scan build output. Generated repos pass `taplo fmt --check`
 # out of the box (no post-generation `taplo fmt` needed).
-exclude = ["target/**"]
+# Nested worktrees own their formatting policy and may contain build output.
+exclude = ["**/target/**", ".worktrees/**"]
 
 [formatting]
 array_auto_expand = false

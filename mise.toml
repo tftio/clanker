@@ -20,9 +20,8 @@ pnpm = "12.26.0"
 
 [settings]
 lockfile = true
-# The only task permitted to rewrite a lockfile. Every other task, hook, and CI
-# path is read-only with respect to mise.lock and Cargo.lock, so a dependency
-# moves when someone runs this and at no other time.
+# Only the update tasks may rewrite lockfiles. Every check, hook, and CI path
+# is read-only with respect to mise.lock and Cargo.lock.
 [tasks.update]
 description = "Move every pinned dependency: mise tools, cargo crates, prek hooks"
 run = """
@@ -30,6 +29,10 @@ mise upgrade --bump --yes
 cargo update
 prek update
 """
+
+[tasks."update:crates"]
+description = "Update Rust crates only; pass -p <crate> to limit the update"
+run = "cargo update"
 
 # The read-only counterpart to `update`, and what makes it safe for directory
 # entry to do nothing: a stale lockfile fails here instead of being silently
