@@ -29,12 +29,15 @@ mise run setup:idea   # optional; regenerates the gitignored .idea/
 Tools come from `mise activate <shell>` in an interactive shell, and from mise
 shims for non-interactive processes such as editors and coding agents.
 
-Dependencies move on one deliberate command, and never on their own:
+Dependencies move on deliberate update commands, and never on their own:
 
 ```sh
 mise run update       # mise tools, cargo crates, prek hooks
 mise run check:locks  # read-only; fails if Cargo.lock is stale
 ```
+
+For a targeted Rust dependency repair without moving tool or hook pins, use
+`mise run update:crates -- -p <crate>` (repeat `-p` for multiple crates).
 
 ## Tasks
 
