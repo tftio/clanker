@@ -48,6 +48,22 @@ args = ["-c", "model_instructions_file={file}"]
 environment = "CODEX_HOME"
 path = "~/.config/codex/{context}"
 
+# Droid appends .factory to these home-like roots. Set both so an inherited
+# sessions override cannot point a context at another context's history.
+# These overrides are undocumented Droid interfaces; see README.md.
+[harness.droid]
+bin = "droid"
+family = "claude"
+default_args = []
+
+[harness.droid.injection]
+kind = "arg-file"
+args = ["--append-system-prompt-file", "{file}"]
+
+[harness.droid.config_dir.directories]
+FACTORY_HOME_OVERRIDE = "~/.config/droid/{context}"
+FACTORY_SESSIONS_HOME = "~/.config/droid/{context}"
+
 [harness.opencode]
 bin = "opencode"
 family = "gpt"
