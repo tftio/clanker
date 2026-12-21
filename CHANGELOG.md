@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.8](https://github.com/tftio/clanker/compare/v0.12.7...v0.12.8) - 2026-12-21
+
+### Added
+
+- add Droid harness support ([#38](https://github.com/tftio/clanker/pull/38))
+
+### Other
+
+- *(deps)* update mise tool pins (non-major) ([#42](https://github.com/tftio/clanker/pull/42))
+- *(deps)* update rust crate serde to 1.0.230 ([#43](https://github.com/tftio/clanker/pull/43))
+- *(deps)* update dependency pnpm to v12.29.0 ([#41](https://github.com/tftio/clanker/pull/41))
+- *(deps)* update cargo dependencies (non-major) ([#40](https://github.com/tftio/clanker/pull/40))
+
 ## [0.12.7](https://github.com/tftio/clanker/compare/v0.12.6...v0.12.7) - 2026-12-08
 
 ### Other
